@@ -3,24 +3,24 @@ import { formatMoney, parseAmount, formatAmountInput } from './money.js'
 
 describe('formatMoney', () => {
   it('форматирует круглую сумму без копейков', () => {
-    expect(formatMoney(1200000)).toBe('12 000 ₽')
+    expect(formatMoney(1200000)).toBe('12\u00A0000\u00A0₽')
   })
 
   it('форматирует сумму с копейками (округляет до рублей)', () => {
-    expect(formatMoney(1200050)).toBe('12 000 ₽')
+    expect(formatMoney(1200050)).toBe('12\u00A0000\u00A0₽')
   })
 
   it('форматирует маленькую сумму', () => {
-    expect(formatMoney(100)).toBe('1 ₽')
+    expect(formatMoney(100)).toBe('1\u00A0₽')
   })
 
   it('обрабатывает ноль', () => {
-    expect(formatMoney(0)).toBe('0 ₽')
+    expect(formatMoney(0)).toBe('0\u00A0₽')
   })
 
   it('обрабатывает нечисловое значение как ноль', () => {
-    expect(formatMoney(NaN)).toBe('0 ₽')
-    expect(formatMoney(undefined)).toBe('0 ₽')
+    expect(formatMoney(NaN)).toBe('0\u00A0₽')
+    expect(formatMoney(undefined)).toBe('0\u00A0₽')
   })
 })
 

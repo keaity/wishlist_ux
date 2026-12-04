@@ -13,7 +13,8 @@ const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
 /** Копейки → строка вида «12 000 ₽». */
 export function formatMoney(kopecks) {
   const value = Number.isFinite(kopecks) ? kopecks : 0
-  return currencyFormatter.format(value / 100)
+  // Усекаем копейки до целых рублей
+  return currencyFormatter.format(Math.floor(value / 100))
 }
 
 /** Ввод пользователя («12 000,50») → копейки (1200050) или null при ошибке. */
@@ -36,7 +37,13 @@ export function parseAmount(input) {
 /** Копейки → значение для поля ввода (в рублях). */
 export function formatAmountInput(kopecks) {
   const value = (Number.isFinite(kopecks) ? kopecks : 0) / 100
-  return Number.isInteger(value) ? String(value) : value.toFixed(2).replace('.', ',')
+  if (Number.isInteger(value)) return String(value)
+  // Форматируем с фиксированными копейками и разрядами
+  const rubles = Math.floor(value)
+  const cents = Math.round((value - rubles) * 100)
+  // Разряды через Intl, NBSP → обычный пробел
+  const formattedRubles = new Intl.NumberFormat('ru-RU').format(rubles)
+  return `${formattedRubles.replace(/\u00A0/g, ' ')},${String(cents).padStart(2, '0')}`
 }
 
 export function sumDeposits(wish) {
